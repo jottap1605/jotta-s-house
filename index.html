@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141414">
-<script>var VERSAO="202611201745";</script>
+<script>var VERSAO="202611222355";</script>
 <script>document.documentElement.classList.remove("claro");try{localStorage.removeItem("cartolaTema");}catch(e){}</script>
 <title>JOTTA's house</title>
 <meta property="og:type" content="website">
@@ -1007,8 +1007,9 @@ function poeCapa(m,n){n=parseInt(n,10)||1;var p=m.paginas[Math.min(Math.max(n,1)
 function aplicaEdicao(m){var o=ORIG[m.id],e=EDIT[m.id];if(!o)return;
  m.titulo=o.titulo;m.resumo=o.resumo;m.info=JSON.parse(JSON.stringify(o.info));m.grupo=o.grupo;m.tag=o.tag;m.paginas=o.paginas;m.textos=o.textos;m.capa=o.capa;m.cw=o.cw;m.ch=o.ch;m.tipo=o.tipo;m.fotos=o.fotos;m.ano='';m.rascunho=false;m.privado=false;m.capaImg=null;m.capaPos='';m.modo='';m.capaPg=0;m.data='2026';m.t=0;m.mod=0;
  if(!e)return;var mudou=false;
- if(e.paginas&&e.paginas.length&&m.tipo!=='revista'){m.paginas=e.paginas.map(function(p){return{src:p.s,w:p.w,h:p.h};});m.textos=e.textos||[];m.tipo=e.paginas[0].w>e.paginas[0].h?'slides':'editorial';m.fotos=null;poeCapa(m,1);mudou=true;}
- if(e.capa&&m.tipo!=='revista'){poeCapa(m,e.capa);}if(m.tipo!=='revista')usaCapaImg(m,e.capaImg);else{if(e.capa&&e.capa>1){var nn=('0'+e.capa).slice(-2);m.capa='arquivos/revista/p'+nn+'.jpg';m.cw=1241;m.ch=1755;m.capaPg=e.capa;}usaCapaImg(m,e.capaImg);}if(e.capaPos)m.capaPos=String(e.capaPos);if(e.modo!=null)m.modo=String(e.modo||'');
+ if(e.paginas&&e.paginas.length&&m.tipo==='revista'){m.paginas=e.paginas.map(function(p){return{src:p.s,w:p.w,h:p.h};});m.textos=e.textos||[];poeCapa(m,1);m.tag='Revista · '+m.paginas.length+' páginas';}
+ else if(e.paginas&&e.paginas.length&&m.tipo!=='revista'){m.paginas=e.paginas.map(function(p){return{src:p.s,w:p.w,h:p.h};});m.textos=e.textos||[];m.tipo=e.paginas[0].w>e.paginas[0].h?'slides':'editorial';m.fotos=null;poeCapa(m,1);mudou=true;}
+ if(e.capa&&m.tipo!=='revista'){poeCapa(m,e.capa);}if(m.tipo!=='revista')usaCapaImg(m,e.capaImg);else if(m.paginas&&m.paginas.length){if(e.capa)poeCapa(m,e.capa);usaCapaImg(m,e.capaImg);}else{if(e.capa&&e.capa>1){var nn=('0'+e.capa).slice(-2);m.capa='arquivos/revista/p'+nn+'.jpg';m.cw=1241;m.ch=1755;m.capaPg=e.capa;}usaCapaImg(m,e.capaImg);}if(e.capaPos)m.capaPos=String(e.capaPos);if(e.modo!=null)m.modo=String(e.modo||'');
  if(e.grupo&&e.grupo!==o.grupo){m.grupo=String(e.grupo);mudou=true;}
  if(e.titulo)m.titulo=String(e.titulo);if(e.resumo!=null)m.resumo=String(e.resumo);
  if(e.sobre!=null)m.info.sobre=linhas(e.sobre);if(e.processo!=null)m.info.processo=linhas(e.processo);if(e.creditos!=null)m.info.creditos=creditos(e.creditos);
@@ -1029,7 +1030,7 @@ var TX0={rodape:"JOTTA's house\nTIC II · Design de Moda · Univali · 2026/2",d
 function textos(){var t=CFG.textos||{},o={};for(var k in TX0)o[k]=(t[k]!=null&&String(t[k]).trim()!=='')?String(t[k]):TX0[k];return o;}
 function aplicaTextos(){var t=textos(),r=$('rod-p');r.innerHTML='';String(t.rodape).split('\n').forEach(function(l,i){if(!i){r.appendChild(el('div','rf-logo',l));return;}if(i>1)r.appendChild(el('br'));r.appendChild(document.createTextNode(l));});
  $('rot-dest').textContent=t.destaques.toUpperCase();$('rot-mural-t').textContent=filtro?filtro.toUpperCase():t.lista.toUpperCase();}
-function carregaSite(cb){fetch(DB+'site.json').then(function(r){return r.json();}).then(function(d){if(!d||d.error)return;DIN=d.materias||{};EDIT=d.edicoes||{};CFG=d.config||{};PERFIL=d.perfil||null;refaz();try{montaAutor();}catch(e){}try{montaEu();}catch(e){}if(cb)try{cb();}catch(e){}if(!carregaSite.ok){carregaSite.ok=1;if(rota==='organizar')telaOrganizar();else if(rota==='editar-perfil')telaEditarPerfil();else if(rota==='editar-sobre')telaEditarSobre();else if(rota.indexOf('editar/')===0)telaEditar(rota.slice(7));}if(pendente){var p=pendente;pendente=null;mostra(p.id,p.pg);}}).catch(function(){});}
+function carregaSite(cb){fetch(DB+'site.json').then(function(r){return r.json();}).then(function(d){if(!d||d.error)return;DIN=d.materias||{};EDIT=d.edicoes||{};CFG=d.config||{};PERFIL=d.perfil||null;refaz();try{if(ehRev(rota)&&$('t-revista').classList.contains('on')&&porId[rota]){montaCab(porId[rota],$('r-cab'));iniciaRevista(porId[rota]);setTimeout(window._fit,20);}}catch(e){}try{montaAutor();}catch(e){}try{montaEu();}catch(e){}if(cb)try{cb();}catch(e){}if(!carregaSite.ok){carregaSite.ok=1;if(rota==='organizar')telaOrganizar();else if(rota==='editar-perfil')telaEditarPerfil();else if(rota==='editar-sobre')telaEditarSobre();else if(rota.indexOf('editar/')===0)telaEditar(rota.slice(7));}if(pendente){var p=pendente;pendente=null;mostra(p.id,p.pg);}}).catch(function(){});}
 
 /* ---------- MENU ---------- */
 function menu(on){document.body.classList.toggle('gaveta',on);$('veu').classList.toggle('on',on);$('abre').setAttribute('aria-expanded',on?'true':'false');}
@@ -1328,12 +1329,12 @@ function telaEditar(id){var c=$('fm-corpo');c.innerHTML='';var m=porId[id];if(!e
  var f=el('form','form');f.appendChild(el('h1','','Editar projeto'));f.appendChild(el('p','dica','Projeto: '+m.titulo+'. No Sobre e no Processo, separe os parágrafos com uma linha em branco. Nos Créditos, um por linha, no formato Função: Nome.'));
  f.appendChild(campo('Título','ed-titulo','input',m.titulo,120));var cg=m.tipo==='revista'?null:campoGrupo('ed-grupo',m.grupo);if(cg)f.appendChild(cg);f.appendChild(campo('Frase de apresentação','ed-resumo','input',m.resumo||'',300));
  var novo=null,capaSel=null;
- var cpos=campoPos(m.capaPos);cpos.titulo(m.titulo);if(m.tipo==='revista'){var ccR=campoCapa('ed-capa',m.capaImg,function(u){cpos.src(u);});f.appendChild(ccR.w);var lr=[];for(var q=1;q<=38;q++)lr.push('arquivos/revista/t'+('0'+q).slice(-2)+'.jpg');ccR.paginas(lr,m.capaPg||1);ccR.grande=function(n){return n<=1?ORIG[id].capa:'arquivos/revista/p'+('0'+n).slice(-2)+'.jpg';};capaSel=ccR;}
- if(m.tipo!=='revista'){var cc=campoCapa('ed-capa',m.capaImg,function(u){cpos.src(u);});f.appendChild(cc.w);cc.paginas(m.paginas.map(function(p){return p.src;}),m.capaPg||1);capaSel=cc;
+ var cpos=campoPos(m.capaPos);cpos.titulo(m.titulo);if(m.tipo==='revista'){var ccR=campoCapa('ed-capa',m.capaImg,function(u){cpos.src(u);});f.appendChild(ccR.w);var lr=[];for(var q=1;q<=38;q++)lr.push('arquivos/revista/t'+('0'+q).slice(-2)+'.jpg');var temPg=!!(m.paginas&&m.paginas.length);var pgsR=function(){if(temPg){ccR.grande=null;ccR.paginas(m.paginas.map(function(p){return p.src;}),m.capaPg||1);}else{ccR.paginas(lr,m.capaPg||1);ccR.grande=function(n){return n<=1?ORIG[id].capa:'arquivos/revista/p'+('0'+n).slice(-2)+'.jpg';};}};pgsR();capaSel=ccR;}
+ if(true){var cc=m.tipo==='revista'?ccR:campoCapa('ed-capa',m.capaImg,function(u){cpos.src(u);});if(m.tipo!=='revista'){f.appendChild(cc.w);cc.paginas(m.paginas.map(function(p){return p.src;}),m.capaPg||1);capaSel=cc;}
   var ca=campoArquivo('ed-arq','Trocar o arquivo (opcional)');ca.w.querySelector('small').textContent='Envie um PDF ou imagens novas para substituir as páginas. O link e os recados continuam.';f.appendChild(ca.w);var pv=el('div','prev');f.appendChild(pv);
   var st0=el('div','st');f.appendChild(st0);
-  ca.fi.addEventListener('change',function(){novo=null;pv.innerHTML='';if(!ca.fi.files.length){cc.paginas(m.paginas.map(function(p){return p.src;}),m.capaPg||1);return;}st0.textContent='Preparando…';
-   converteArquivos(ca.fi.files,pv,st0).then(function(r){novo=r;novo.prev=r.paginas.map(function(p){return URL.createObjectURL(p.blob);});cc.paginas(novo.prev,1);st0.textContent=r.paginas.length+(r.paginas.length===1?' página nova':' páginas novas')+'. Elas entram quando você salvar.';})
+  ca.fi.addEventListener('change',function(){novo=null;pv.innerHTML='';if(!ca.fi.files.length){if(m.tipo==='revista')pgsR();else cc.paginas(m.paginas.map(function(p){return p.src;}),m.capaPg||1);return;}st0.textContent='Preparando…';
+   converteArquivos(ca.fi.files,pv,st0).then(function(r){novo=r;novo.prev=r.paginas.map(function(p){return URL.createObjectURL(p.blob);});if(m.tipo==='revista')cc.grande=null;cc.paginas(novo.prev,1);st0.textContent=r.paginas.length+(r.paginas.length===1?' página nova':' páginas novas')+'. Elas entram quando você salvar.';})
     .catch(function(e){st0.textContent=e&&e.msg?e.msg:'Não foi possível ler esse arquivo.';});});}
  f.appendChild(cpos.w);if(m.tipo!=='revista')f.appendChild(campoModo('ed-modo',m.modo));
  f.appendChild(campoVis('ed-vis',m.privado));f.appendChild(caixa('ed-rasc','Rascunho (esconde o projeto de quem visita; só você vê)',m.rascunho));
@@ -1536,9 +1537,9 @@ function nPag(){try{return pf.getPageCount();}catch(e){return 38;}}
 function fit(){if(document.body.classList.contains('nolib'))return;var w=$('wrap'),vw=w.clientWidth,vh=w.clientHeight-8;if(!vw||!vh)return;var um=innerWidth<700,ph=Math.min(vh*0.99,(vw*0.985/(um?1:2))/RATIO);book.style.height=ph+'px';var bw=ph*RATIO*(um?1:2);book.style.width=bw+'px';try{var sz=$('r-prox').offsetWidth||56,lado=(vw-bw)/2,pos=lado>=sz+16?lado-sz-12:6;$('r-ant').style.left=pos+'px';$('r-prox').style.right=pos+'px';}catch(e){}}
 window._fit=function(){if(!ehRev(rota))return;fit();try{pf&&pf.update();}catch(e){}};
 function label(){var i=pf.getCurrentPageIndex(),t,u=nPag()-1;if(innerWidth<700){t=i<=0?'Capa':(i>=u?'Contracapa':'Pág. '+(i+1));$('pg').textContent=t;return;}if(i<=0)t='Capa';else if(i>=u)t='Contracapa';else{if(i%2===0)i-=1;t='Págs. '+(i+1)+'–'+(i+2);}$('pg').textContent=t;}
-function trocaLivro(m){if(LIVRO===m.id)return false;var nb=document.createElement('div');nb.id='book';
- if(m.id==='revista'){nb.innerHTML=LIVRO0;RATIO=595.5/842.25;}else{m.paginas.forEach(function(p,k){var d=el('div','page '+(k%2?'l':'r'));var im=el('img');im.src=p.src;im.alt='Página '+(k+1);im.loading=k<4?'eager':'lazy';im.decoding='async';d.appendChild(im);nb.appendChild(d);});var p0=m.paginas[0];RATIO=(p0.w&&p0.h)?p0.w/p0.h:0.707;}
- var old=book;old.parentNode.insertBefore(nb,old);if(pf){try{pf.destroy();}catch(e){}}if(old.parentNode)old.parentNode.removeChild(old);book=nb;LIVRO=m.id;return true;}
+function trocaLivro(m){var chave=m.id+'|'+(m.paginas&&m.paginas.length?m.paginas.length+'|'+m.paginas[0].src:'');if(LIVRO===chave)return false;var nb=document.createElement('div');nb.id='book';
+ if(m.id==='revista'&&!(m.paginas&&m.paginas.length)){nb.innerHTML=LIVRO0;RATIO=595.5/842.25;}else{m.paginas.forEach(function(p,k){var d=el('div','page '+(k%2?'l':'r'));var im=el('img');im.src=p.src;im.alt='Página '+(k+1);im.loading=k<4?'eager':'lazy';im.decoding='async';d.appendChild(im);nb.appendChild(d);});var p0=m.paginas[0];RATIO=(p0.w&&p0.h)?p0.w/p0.h:0.707;}
+ var old=book;old.parentNode.insertBefore(nb,old);if(pf){try{pf.destroy();}catch(e){}}if(old.parentNode)old.parentNode.removeChild(old);book=nb;LIVRO=chave;return true;}
 function iniciaRevista(m){m=m||porId.revista;var novo=trocaLivro(m);if(!revIniciada){revIniciada=true;botoesRevista();}
  if(!novo&&pf)return;fit();
  if(!window.St||!St.PageFlip){document.body.classList.add('nolib');$('hint').textContent='O efeito de folha precisa de internet e não carregou. As páginas aparecem em lista. Atualize para tentar de novo.';return;}
