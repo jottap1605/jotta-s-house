@@ -22,7 +22,7 @@ Antes de qualquer mudança, conferir esta lista. Nada daqui muda sem o ok do Jo�
 - Público, privado ou rascunho. Desde 12/2026, privados e rascunhos ficam em `site_priv` (só o dono lê).
 - Capa por página do arquivo ou imagem enviada, com posição escolhida na prévia.
 - Arquivos de apoio no Saiba mais (até 10 MB, ou link).
-- Chat por projeto, sem login e sem aprovação.
+- Chat por projeto: REMOVIDO em 12/12/2026 (ele não quer mais manter chats). Feedback e visitas continuam.
 - No computador, Novo e Editar projeto em duas colunas, com Salvar preso no alto (12/2026).
 
 ## Fora do site
