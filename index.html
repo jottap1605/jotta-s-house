@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141414">
-<script>var VERSAO="202612132300";</script>
+<script>var VERSAO="202612132330";</script>
 <script>document.documentElement.classList.remove("claro");try{localStorage.removeItem("cartolaTema");}catch(e){}</script>
 <title>JOTTA's house</title>
 <meta property="og:type" content="website">
@@ -382,7 +382,7 @@ body.filtrando #dest,body.filtrando #rot-dest{display:none}
 
 /* revista igual às matérias: cabeçalho + revista grande */
 #t-revista{position:static;inset:auto;padding:calc(var(--hh) + env(safe-area-inset-top) + 18px) max(16px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin-right:var(--pn);margin-left:var(--sb)}
-#wrap{position:relative;top:auto;left:auto;right:auto;bottom:auto;height:calc(100vh - var(--hh) - 96px);height:calc(100svh - var(--hh) - 96px);min-height:340px;padding-bottom:0;touch-action:pan-y}
+#wrap{position:relative;top:auto;left:auto;right:auto;bottom:auto;height:calc(100vh - var(--hh) - 96px);height:calc(100svh - var(--hh) - 44px);min-height:340px;padding-bottom:0;touch-action:pan-y}
 #hint{position:absolute;top:-4px;left:0;right:0;z-index:5}
 #ui{position:static;margin:12px 0 0}
 #ui #rsobre{display:none}
@@ -1551,7 +1551,7 @@ addEventListener('keydown',function(e){if($('vz').classList.contains('on')){if(e
 /* ---------- REVISTA ---------- */
 var RATIO=595.5/842.25,book=$('book'),pf=null,revIniciada=false,LIVRO=null,LIVRO0=book.innerHTML;
 function nPag(){try{return pf.getPageCount();}catch(e){return 38;}}
-function fit(){if(document.body.classList.contains('nolib'))return;var w=$('wrap'),vw=w.clientWidth,vh=w.clientHeight-8;if(!vw||!vh)return;var um=innerWidth<700,ph=Math.min(vh*0.99,(vw*0.985/(um?1:2))/RATIO);book.style.height=ph+'px';var bw=ph*RATIO*(um?1:2);book.style.width=bw+'px';try{var sz=$('r-prox').offsetWidth||56,lado=(vw-bw)/2,pos=lado>=sz+16?lado-sz-12:6;$('r-ant').style.left=pos+'px';$('r-prox').style.right=pos+'px';}catch(e){}}
+function fit(){if(document.body.classList.contains('nolib'))return;var w=$('wrap'),cheia=document.body.classList.contains('rev-cheia')||document.fullscreenElement;w.style.height='';w.style.minHeight='';var vw=w.clientWidth,vh=w.clientHeight-8;if(!vw||!vh)return;var um=innerWidth<700,ph=Math.min(vh*0.99,(vw*0.985/(um?1:2))/RATIO);book.style.height=ph+'px';var bw=ph*RATIO*(um?1:2);book.style.width=bw+'px';if(!cheia){w.style.height=Math.ceil(ph+12)+'px';w.style.minHeight='0';}try{var sz=$('r-prox').offsetWidth||56,lado=(vw-bw)/2,pos=lado>=sz+16?lado-sz-12:6;$('r-ant').style.left=pos+'px';$('r-prox').style.right=pos+'px';}catch(e){}}
 window._fit=function(){if(!ehRev(rota))return;fit();try{pf&&pf.update();}catch(e){}};
 function label(){var i=pf.getCurrentPageIndex(),t,u=nPag()-1;if(innerWidth<700){t=i<=0?'Capa':(i>=u?'Contracapa':'Pág. '+(i+1));$('pg').textContent=t;return;}if(i<=0)t='Capa';else if(i>=u)t='Contracapa';else{if(i%2===0)i-=1;t='Págs. '+(i+1)+'–'+(i+2);}$('pg').textContent=t;}
 function trocaLivro(m){var chave=m.id+'|'+(m.paginas&&m.paginas.length?m.paginas.length+'|'+m.paginas[0].src:'');if(LIVRO===chave)return false;var nb=document.createElement('div');nb.id='book';
