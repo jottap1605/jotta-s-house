@@ -7,7 +7,7 @@ Antes de qualquer mudança, conferir esta lista. Nada daqui muda sem o ok do Jo�
 - Verde #48503F: etiquetas, Saiba mais, Compartilhar. Bordô #5E1A24: Chat, Baixar PDF, Mandar feedback, Enviar. Rodapé neutro.
 - Títulos em Playfair Display, textos em EB Garamond, rótulos em Futura/Jost.
 - Menu lateral fechado (abre no ícone de 3 barras), sem emojis. Cartão do Perfil no pé do menu.
-- Início: destaques à esquerda, barrinha vertical, lista "Matérias e processo" passando para o lado (sem setas, sem barra de rolagem), imagem enchendo a caixa.
+- Início: destaques à esquerda, barrinha vertical, lista "Matérias e processo" passando para o lado (no computador, uma seta de cada lado, no meio da altura; sem barra de rolagem), imagem enchendo a caixa.
 - Botão de editar só no Perfil.
 
 ## Revista

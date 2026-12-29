@@ -698,6 +698,10 @@ body.filtrando #mural{height:auto;overflow:visible;column-fill:balance;-webkit-m
 
 #mural{scrollbar-width:none;-ms-overflow-style:none}#mural::-webkit-scrollbar{display:none;width:0;height:0}
 #mural.arrasta{cursor:grabbing;user-select:none}
+#mural-nav{grid-area:m;align-self:center;justify-self:stretch;display:flex;justify-content:space-between;pointer-events:none;position:relative;z-index:5;min-width:0}#mural-nav[hidden]{display:none}
+#mural-nav button{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,237,234,.45);background:rgba(24,24,24,.86);box-shadow:0 6px 20px rgba(0,0,0,.5);color:#EDEDEA;font-size:28px;line-height:1;cursor:pointer}
+#mural-nav button:hover{border-color:#EDEDEA}#mural-nav button:disabled{visibility:hidden}
+@media(max-width:899px){#mural-nav{display:none}}
 /* 20/11 13h: lista em fileiras encaixadas; destaque do tamanho dos destaques */
 #mural{display:flex!important;flex-direction:column;gap:16px;columns:auto!important;column-width:auto!important;height:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none}
 #mural .mrow{display:flex;gap:16px;flex:none}
@@ -837,6 +841,7 @@ body.rev-cheia #modo-v{display:none!important}
    <div id="corte" aria-hidden="true"></div>
    <div class="rot" id="rot-mural"><span id="rot-mural-t">MATÉRIAS E PROCESSO</span></div>
    <section id="mural"></section>
+   <div id="mural-nav" hidden><button type="button" id="mural-ant" aria-label="Voltar na lista">&#8249;</button><button type="button" id="mural-pro" aria-label="Ver mais na lista">&#8250;</button></div>
   </div>
   <footer id="rodape"><div class="rf-topo">
    <div class="rf-col rf-marca"><div id="rod-p"></div></div>
@@ -1040,7 +1045,11 @@ function layoutMural(){var mu=$('mural');if(!mu)return;mu.innerHTML='';
  var rows=[],lens=[];for(var r=0;r<R;r++){var rw=el('div','mrow');rw.style.height=rowH+'px';rows.push(rw);lens.push(0);mu.appendChild(rw);}
  MURAL.forEach(function(m){var a=(m.cw&&m.ch)?m.cw/m.ch:0.75,w=imgH*a,fit='cover';if(w>maxW)w=maxW;if(w<imgH*(largo?1.05:1.15))w=imgH*(largo?1.05:1.15);w=Math.round(w);
   var k=0;for(var r=1;r<R;r++)if(lens[r]<lens[k])k=r;var p=el('div','pin');p.style.width=w+'px';var c=card(m,'inteira');var im=c.querySelector('img');im.style.height=imgH+'px';im.style.objectFit=fit;p.appendChild(c);rows[k].appendChild(p);lens[k]+=w+gap;});
- mu.style.height=H+'px';}
+ mu.style.height=H+'px';setasMural();}
+/* setas para passar a lista para o lado */
+function setasMural(){var mu=$('mural'),nv=$('mural-nav');if(!mu||!nv)return;var max=mu.scrollWidth-mu.clientWidth;nv.hidden=mu.classList.contains('vert')||max<=4;$('mural-ant').disabled=mu.scrollLeft<=4;$('mural-pro').disabled=mu.scrollLeft>=max-4;}
+(function(){var mu=$('mural');function vai(d){mu.scrollBy({left:d*mu.clientWidth*0.8,behavior:'smooth'});}
+ $('mural-ant').addEventListener('click',function(){vai(-1);});$('mural-pro').addEventListener('click',function(){vai(1);});mu.addEventListener('scroll',setasMural,{passive:true});})();
 /* sem barra de rolagem: com mouse, arrastar a lista para o lado */
 (function(){var mu=$('mural'),x0=0,s0=0,ativo=false,moveu=false;
  mu.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;ativo=true;moveu=false;x0=e.clientX;s0=mu.scrollLeft;});
