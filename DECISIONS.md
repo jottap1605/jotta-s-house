@@ -6,7 +6,9 @@ Antes de qualquer mudança, conferir esta lista. Nada daqui muda sem o ok do Jo�
 - Só modo escuro, com pontos de luz. Não existe modo claro.
 - Verde #48503F: etiquetas, Saiba mais, Compartilhar. Bordô #5E1A24: Chat, Baixar PDF, Mandar feedback, Enviar. Rodapé neutro.
 - Títulos em Playfair Display, textos em EB Garamond, rótulos em Futura/Jost.
-- Menu lateral fechado (abre no ícone de 3 barras), sem emojis. Cartão do Perfil no pé do menu.
+- Sem menu lateral: a foto do Perfil fica no canto superior direito, ao lado da busca. Sem emojis.
+- Início: antes do rodapé, o perfil (foto e texto) e os trabalhos por grupo, passando para o lado.
+- Rodapé: redes sociais lado a lado, com ícone.
 - Início: destaques à esquerda, barrinha vertical, lista "Matérias e processo" passando para o lado (no computador, uma seta de cada lado, no meio da altura; sem barra de rolagem), imagem enchendo a caixa.
 - Botão de editar só no Perfil.
 
