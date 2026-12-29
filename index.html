@@ -702,6 +702,11 @@ body.filtrando #mural{height:auto;overflow:visible;column-fill:balance;-webkit-m
 #mural-nav button{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,237,234,.45);background:rgba(24,24,24,.86);box-shadow:0 6px 20px rgba(0,0,0,.5);color:#EDEDEA;font-size:28px;line-height:1;cursor:pointer}
 #mural-nav button:hover{border-color:#EDEDEA}#mural-nav button:disabled{visibility:hidden}
 @media(max-width:899px){#mural-nav{display:none}}
+#ra-links{display:flex;flex-direction:column;align-items:flex-start}
+#ra-links .rede{display:inline-flex;align-items:center;min-height:36px;color:#EDEDEA;font-size:15px;letter-spacing:.02em;text-transform:none;text-decoration:underline;text-decoration-color:rgba(237,237,234,.3);text-underline-offset:5px}
+#ra-links .rede:hover{text-decoration-color:#EDEDEA}
+@container (min-width:960px){#rodape .rf-topo{grid-template-columns:1.35fr 1.2fr .8fr 1.2fr}}
+@media(max-width:560px){#ra-links{align-items:center}}
 /* 20/11 13h: lista em fileiras encaixadas; destaque do tamanho dos destaques */
 #mural{display:flex!important;flex-direction:column;gap:16px;columns:auto!important;column-width:auto!important;height:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none}
 #mural .mrow{display:flex;gap:16px;flex:none}
@@ -845,9 +850,10 @@ body.rev-cheia #modo-v{display:none!important}
   </div>
   <footer id="rodape"><div class="rf-topo">
    <div class="rf-col rf-marca"><div id="rod-p"></div></div>
-   <div class="rf-col rf-autor"><h3 class="rf-tit">Criado por</h3><div id="ra-nome"></div><div id="ra-tit"></div><div id="ra-links" class="rod-bts"></div><button id="ra-perfil" type="button" class="rod-link">Ver perfil completo</button></div>
-   <div class="rf-col rf-fb"><h3 class="rf-tit">Feedback</h3><div class="rod-bts"><button id="fb-abre" class="rbt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Mandar feedback</span></button><button id="fb-ver" class="rbt" type="button" hidden><span>Ver feedbacks</span></button></div></div>
-   <div class="rf-col rf-acoes"><h3 class="rf-tit">Compartilhe o site</h3><div class="rod-bts"><a id="rs-wa" class="rbt" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.6A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c.3 2 2.3 4.1 4.5 4.6l1.3-1.1 1.7.8-.4 1.6c-3.6.4-7.4-3.4-7.6-6.9l1.6-.5.8 1.7z"/></svg><span>WhatsApp</span></a><button id="rs-cp" class="rbt" type="button" aria-label="Copiar link do site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copiar link</span></button><button id="rs-nat" class="rbt" type="button" hidden aria-label="Mais opções de compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Mais</span></button></div></div>
+   <div class="rf-col rf-autor"><h3 class="rf-tit">Criado por</h3><div id="ra-nome"></div><div id="ra-tit"></div><button id="ra-perfil" type="button" class="rod-link">Ver perfil completo</button></div>
+   <div class="rf-col rf-redes"><h3 class="rf-tit">Redes sociais</h3><div id="ra-links"></div></div>
+   <div class="rf-col rf-fb"><h3 class="rf-tit">Feedback</h3><div class="rod-bts"><button id="fb-abre" class="rbt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Mandar feedback</span></button><button id="fb-ver" class="rbt" type="button" hidden><span>Ver feedbacks</span></button></div>
+    <h3 class="rf-tit rf-tit2">Compartilhe o site</h3><div class="rod-bts"><a id="rs-wa" class="rbt" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.6A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c.3 2 2.3 4.1 4.5 4.6l1.3-1.1 1.7.8-.4 1.6c-3.6.4-7.4-3.4-7.6-6.9l1.6-.5.8 1.7z"/></svg><span>WhatsApp</span></a><button id="rs-cp" class="rbt" type="button" aria-label="Copiar link do site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copiar link</span></button><button id="rs-nat" class="rbt" type="button" hidden aria-label="Mais opções de compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Mais</span></button></div></div>
   </div></footer>
  </div>
 </main>
@@ -977,9 +983,15 @@ var ORDENS=[['novos','Mais novos no site primeiro'],['antigos','Mais antigos no 
 function ordena(L){var o=CFG.ordenar||'novos',pos={};L.forEach(function(m,i){pos[m.id]=i;});var col=(window.Intl&&Intl.Collator)?new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true}):null;
  L.sort(function(a,b){var r=0;if(o==='antigos')r=(a.t||0)-(b.t||0);else if(o==='mod')r=(b.mod||b.t||0)-(a.mod||a.t||0);else if(o==='az'||o==='za'){r=col?col.compare(a.titulo,b.titulo):(a.titulo<b.titulo?-1:a.titulo>b.titulo?1:0);if(o==='za')r=-r;}else r=(b.t||0)-(a.t||0);return r||pos[a.id]-pos[b.id];});}
 function ocultos(){return (CFG.ocultos||[]).map(String);}
+/* frases e créditos aprovados por ele; o que for escrito em Editar projeto vale no lugar */
+var FIXO={'mmxl1l8qk44lk':{resumo:'Folheie a Entrepalco #01: uma revista de música e lifestyle que trata a moda como expressão e identidade, com lookbook, produtos e editoriais.'},
+ 'mmx8zrgo8oos2':{resumo:'O conto dos Irmãos Grimm em um livro infantil: a cada página, mais um personagem entra na corrente.',creditos:'Conto original: Irmãos Grimm\nAdaptação e ilustração: João Pedro de Oliveira\nProjeto editorial, diagramação e capa em feltro: João Pedro de Oliveira'},
+ 'mmx8zf1bpakri':{resumo:'Como o livro foi feito, do conto ao livro pronto.',creditos:'Conto original: Irmãos Grimm\nAdaptação e ilustração: João Pedro de Oliveira\nProjeto editorial, diagramação e capa em feltro: João Pedro de Oliveira'},
+ 'mmwp2p373d079':{resumo:'Como a revista foi feita: do briefing ao espelho, às cores, ao grid e ao fechamento para a gráfica.'}};
+function completa(m){var f=FIXO[m.id];if(!f)return;if(!m.resumo)m.resumo=f.resumo;if(f.creditos&&m.info&&!(m.info.creditos&&m.info.creditos.length))m.info.creditos=creditos(f.creditos);}
 function refaz(){M.length=0;var oc=ocultos(),ruins=[];ESTATICAS.forEach(function(m){try{aplicaEdicao(m);}catch(e){ruins.push(m.titulo);}if(oc.indexOf(m.id)<0)M.push(m);});
  var TODOS={};Object.keys(DIN).forEach(function(k){TODOS[k]=DIN[k];});if(editor)Object.keys(PRIV).forEach(function(k){TODOS[k]=PRIV[k];});
- Object.keys(TODOS).sort(function(a,b){return((TODOS[a]||{}).t||0)-((TODOS[b]||{}).t||0);}).forEach(function(k){var m=null;try{m=deDB(k,TODOS[k]);}catch(e){ruins.push(String((TODOS[k]||{}).titulo||k));}if(m){ORIG[k]=null;M.push(m);}});
+ Object.keys(TODOS).sort(function(a,b){return((TODOS[a]||{}).t||0)-((TODOS[b]||{}).t||0);}).forEach(function(k){var m=null;try{m=deDB(k,TODOS[k]);}catch(e){ruins.push(String((TODOS[k]||{}).titulo||k));}if(m){completa(m);ORIG[k]=null;M.push(m);}});
  if(ruins.length&&editor&&!refaz.avisou){refaz.avisou=1;setTimeout(function(){alertaTela('Um projeto tem um problema e não apareceu: '+ruins.join(', ')+'. Os outros estão normais.');},1500);}
  if(!editor){for(var i=M.length-1;i>=0;i--)if(M[i].rascunho||M[i].privado)M.splice(i,1);}
  ordena(M);
@@ -1180,7 +1192,7 @@ function geraPdf(m,bt){if(bt.dataset.ocupado)return;bt.dataset.ocupado='1';var s
 function montaEu(){var p=perfil(),f=$('le-foto');if(!f)return;$('le-nome').textContent=p.nome;f.innerHTML='';if(p.foto){var im=el('img');im.src=p.foto;im.alt='';im.loading='lazy';f.appendChild(im);f.classList.remove('vazia');}else{f.textContent=p.nome.split(/\s+/).map(function(x){return x[0]||'';}).slice(0,2).join('').toUpperCase();f.classList.add('vazia');}}
 $('lat-eu').addEventListener('click',function(){menu(false);ir('perfil');});try{montaEu();}catch(e){}
 function montaAutor(){if(!$('ra-nome'))return;var p=perfil();$('ra-nome').textContent=p.nome;$('ra-tit').textContent=p.titulo||'';$('ra-tit').hidden=!p.titulo;
- var lk=$('ra-links');lk.innerHTML='';var tem=false;REDES.forEach(function(x){var v=p.contatos&&p.contatos[x[0]];if(!v)return;var h=linkRede(x[0],v);if(!h)return;tem=true;var a=el('a','rbt');a.href=h;if(x[0]!=='email'){a.target='_blank';a.rel='noopener';}a.appendChild(el('span','',x[1]));lk.appendChild(a);});
+ var lk=$('ra-links');lk.innerHTML='';var tem=false;REDES.forEach(function(x){var v=p.contatos&&p.contatos[x[0]];if(!v)return;var h=linkRede(x[0],v);if(!h)return;tem=true;var a=el('a','rede');a.href=h;if(x[0]!=='email'){a.target='_blank';a.rel='noopener';}a.appendChild(el('span','',x[1]));lk.appendChild(a);});
  if(!tem&&editor){lk.appendChild(el('span','rod-rot','Preencha o perfil para seus contatos aparecerem aqui'));}
  $('fb-ver').hidden=!editor;}
 function telaFeedback(){var f=$('folha'),c=$('fcorpo');c.innerHTML='';f.querySelector('.ftopo span').textContent='MANDAR FEEDBACK';
@@ -1477,7 +1489,7 @@ function converte(file,prev,st){return carregaPdfjs().then(function(lib){return 
  return uma();});}
 function novoId(){return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 /* ---------- ARQUIVOS DE APOIO (Saiba mais) ---------- */
-function apoioDe(a){if(!a)return [];if(!Array.isArray(a))a=Object.keys(a).map(function(k){return a[k];});return a.filter(function(x){return x&&x.u;}).map(function(x){var o={n:String(x.n||'Arquivo'),u:String(x.u),b:+x.b||0,l:x.l?1:0};if(+x.p)o.p=+x.p;return o;});}
+function apoioDe(a){if(!a)return [];if(!Array.isArray(a))a=Object.keys(a).map(function(k){return a[k];});return a.filter(function(x){return x&&x.u&&String(x.u).indexOf('1YtS3ejJdOIy-oKG7tgK0zACb2FgUlGWn')<0;}).map(function(x){var o={n:String(x.n||'Arquivo'),u:String(x.u),b:+x.b||0,l:x.l?1:0};if(+x.p)o.p=+x.p;return o;});}
 function extDe(n){var m=/\.([a-z0-9]{1,6})$/i.exec(n||'');return m?m[1].toLowerCase():'';}
 function tamTxt(b){if(!b)return '';if(b<1024*1024)return Math.max(1,Math.round(b/1024))+' KB';return (b/1048576).toFixed(b<10485760?1:0).replace('.',',')+' MB';}
 function sobeApoio(f,pasta){var ext=extDe(f.name),base=f.name.replace(/\.[^.]*$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'arquivo';
